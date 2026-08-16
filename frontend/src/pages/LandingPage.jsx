@@ -72,9 +72,9 @@ const LandingPage = () => {
             className="gallery-img"
             onClick={handleTeaserClick}
           />
-          <img 
-            src="https://images.unsplash.com/photo-1485921325814-a5341826fb8e?w=500&auto=format&fit=crop&q=60" 
-            alt="Grilled Atlantic Salmon" 
+          <img
+            src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=500&auto=format&fit=crop&q=60"
+            alt="Grilled Atlantic Salmon"
             className="gallery-img"
             onClick={handleTeaserClick}
           />
