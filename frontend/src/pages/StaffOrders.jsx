@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE_URL } from '../config';
 import { ChefHat, Play, Check, CheckSquare, XCircle, AlertCircle, RefreshCw, ClipboardCheck } from 'lucide-react';
 
 const StaffOrders = () => {
@@ -27,7 +28,7 @@ const StaffOrders = () => {
     if (!isSilent) setLoading(true);
     else setRefreshing(true);
     try {
-      const res = await authenticatedFetch('http://localhost:8080/api/orders');
+      const res = await authenticatedFetch(`${API_BASE_URL}/api/orders`);
       if (!res.ok) throw new Error('Failed to retrieve orders.');
       const data = await res.json();
       setOrders(data);
@@ -41,7 +42,7 @@ const StaffOrders = () => {
 
   const fetchActiveRiders = async () => {
     try {
-      const res = await authenticatedFetch('http://localhost:8080/api/riders/active');
+      const res = await authenticatedFetch(`${API_BASE_URL}/api/riders/active`);
       if (res.ok) {
         const data = await res.json();
         setActiveRiders(data);
@@ -54,7 +55,7 @@ const StaffOrders = () => {
   const handleAssignRider = async (orderId, riderId) => {
     if (!riderId) return;
     try {
-      const res = await authenticatedFetch(`http://localhost:8080/api/orders/${orderId}/assign-rider?riderId=${riderId}`, {
+      const res = await authenticatedFetch(`${API_BASE_URL}/api/orders/${orderId}/assign-rider?riderId=${riderId}`, {
         method: 'PATCH'
       });
 
@@ -72,7 +73,7 @@ const StaffOrders = () => {
 
   const handleUpdateStatus = async (orderId, newStatus) => {
     try {
-      const res = await authenticatedFetch(`http://localhost:8080/api/orders/${orderId}/status?status=${newStatus}`, {
+      const res = await authenticatedFetch(`${API_BASE_URL}/api/orders/${orderId}/status?status=${newStatus}`, {
         method: 'PATCH'
       });
 
@@ -87,7 +88,7 @@ const StaffOrders = () => {
 
   const handleConfirmOrder = async (orderId) => {
     try {
-      const res = await authenticatedFetch(`http://localhost:8080/api/orders/${orderId}/confirm`, {
+      const res = await authenticatedFetch(`${API_BASE_URL}/api/orders/${orderId}/confirm`, {
         method: 'POST'
       });
 

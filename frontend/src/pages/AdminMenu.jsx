@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE_URL } from '../config';
 import { Plus, Edit2, Trash2, X, AlertCircle, ToggleLeft, ToggleRight, Check } from 'lucide-react';
 
 const AdminMenu = () => {
@@ -31,11 +32,11 @@ const AdminMenu = () => {
 
   const fetchMenuData = async () => {
     try {
-      const menuRes = await fetch('http://localhost:8080/api/menu');
+      const menuRes = await fetch(`${API_BASE_URL}/api/menu`);
       const menuData = await menuRes.json();
       setMenuItems(menuData);
 
-      const catRes = await fetch('http://localhost:8080/api/menu/categories');
+      const catRes = await fetch(`${API_BASE_URL}/api/menu/categories`);
       const catData = await catRes.json();
       setCategories(catData);
       
@@ -98,13 +99,13 @@ const AdminMenu = () => {
       let res;
       if (editingItem) {
         // Edit Mode (PUT)
-        res = await authenticatedFetch(`http://localhost:8080/api/menu/${editingItem.id}`, {
+        res = await authenticatedFetch(`${API_BASE_URL}/api/menu/${editingItem.id}`, {
           method: 'PUT',
           body: JSON.stringify(payload)
         });
       } else {
         // Create Mode (POST)
-        res = await authenticatedFetch('http://localhost:8080/api/menu', {
+        res = await authenticatedFetch(`${API_BASE_URL}/api/menu`, {
           method: 'POST',
           body: JSON.stringify(payload)
         });
@@ -131,7 +132,7 @@ const AdminMenu = () => {
     setError('');
     setSuccess('');
     try {
-      const res = await authenticatedFetch(`http://localhost:8080/api/menu/${id}`, {
+      const res = await authenticatedFetch(`${API_BASE_URL}/api/menu/${id}`, {
         method: 'DELETE'
       });
 
@@ -145,7 +146,7 @@ const AdminMenu = () => {
 
   const handleToggleAvailability = async (item) => {
     try {
-      const res = await authenticatedFetch(`http://localhost:8080/api/menu/items/${item.id}/availability?isAvailable=${!item.isAvailable}`, {
+      const res = await authenticatedFetch(`${API_BASE_URL}/api/menu/items/${item.id}/availability?isAvailable=${!item.isAvailable}`, {
         method: 'PATCH'
       });
 

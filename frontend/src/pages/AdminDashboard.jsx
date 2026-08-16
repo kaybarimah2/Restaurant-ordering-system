@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE_URL } from '../config';
 import { 
   DollarSign, ShoppingBag, Clock, ClipboardCheck, BarChart3, TrendingUp, 
   Layers, UserPlus, Filter, Calendar, Plus, Edit2, Trash2, X, 
@@ -101,7 +102,7 @@ const AdminDashboard = () => {
   const fetchStats = async () => {
     setLoading(true);
     try {
-      const res = await authenticatedFetch('http://localhost:8080/api/admin/dashboard');
+      const res = await authenticatedFetch(`${API_BASE_URL}/api/admin/dashboard`);
       if (!res.ok) throw new Error('Failed to fetch dashboard statistics.');
       const data = await res.json();
       setStats(data);
@@ -115,7 +116,7 @@ const AdminDashboard = () => {
   const fetchOrders = async () => {
     setOrdersLoading(true);
     try {
-      const res = await authenticatedFetch('http://localhost:8080/api/orders');
+      const res = await authenticatedFetch(`${API_BASE_URL}/api/orders`);
       if (!res.ok) throw new Error('Failed to retrieve system order log.');
       const data = await res.json();
       setOrders(data);
@@ -129,7 +130,7 @@ const AdminDashboard = () => {
   const fetchCategories = async () => {
     setCategoriesLoading(true);
     try {
-      const res = await fetch('http://localhost:8080/api/menu/categories');
+      const res = await fetch(`${API_BASE_URL}/api/menu/categories`);
       if (!res.ok) throw new Error('Failed to load categories.');
       const data = await res.json();
       setCategories(data);
@@ -153,7 +154,7 @@ const AdminDashboard = () => {
 
     setStaffLoading(true);
     try {
-      const res = await authenticatedFetch('http://localhost:8080/api/admin/staff/create', {
+      const res = await authenticatedFetch(`${API_BASE_URL}/api/admin/staff/create`, {
         method: 'POST',
         body: JSON.stringify({
           username: staffUsername.trim(),
@@ -183,7 +184,7 @@ const AdminDashboard = () => {
   const fetchRiders = async () => {
     setRidersLoading(true);
     try {
-      const res = await authenticatedFetch('http://localhost:8080/api/admin/riders');
+      const res = await authenticatedFetch(`${API_BASE_URL}/api/admin/riders`);
       if (!res.ok) throw new Error('Failed to retrieve riders list.');
       const data = await res.json();
       setRiders(data);
@@ -206,7 +207,7 @@ const AdminDashboard = () => {
 
     setRiderSaving(true);
     try {
-      const res = await authenticatedFetch('http://localhost:8080/api/admin/riders', {
+      const res = await authenticatedFetch(`${API_BASE_URL}/api/admin/riders`, {
         method: 'POST',
         body: JSON.stringify({
           name: riderName.trim(),
@@ -236,7 +237,7 @@ const AdminDashboard = () => {
     setSuccess('');
 
     try {
-      const res = await authenticatedFetch(`http://localhost:8080/api/admin/riders/${id}/deactivate`, {
+      const res = await authenticatedFetch(`${API_BASE_URL}/api/admin/riders/${id}/deactivate`, {
         method: 'PATCH'
       });
 
@@ -281,12 +282,12 @@ const AdminDashboard = () => {
 
       let res;
       if (editingCat) {
-        res = await authenticatedFetch(`http://localhost:8080/api/menu/categories/${editingCat.id}`, {
+        res = await authenticatedFetch(`${API_BASE_URL}/api/menu/categories/${editingCat.id}`, {
           method: 'PUT',
           body: JSON.stringify(payload)
         });
       } else {
-        res = await authenticatedFetch('http://localhost:8080/api/menu/categories', {
+        res = await authenticatedFetch(`${API_BASE_URL}/api/menu/categories`, {
           method: 'POST',
           body: JSON.stringify(payload)
         });
@@ -311,7 +312,7 @@ const AdminDashboard = () => {
     setSuccess('');
 
     try {
-      const res = await authenticatedFetch(`http://localhost:8080/api/menu/categories/${id}`, {
+      const res = await authenticatedFetch(`${API_BASE_URL}/api/menu/categories/${id}`, {
         method: 'DELETE'
       });
 

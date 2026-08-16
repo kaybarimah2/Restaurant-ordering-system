@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useLocation } from 'react-router-dom';
+import { API_BASE_URL } from '../config';
 import { ClipboardList, Clock, CheckCircle2, ChevronDown, ChevronUp, MapPin, Coffee } from 'lucide-react';
 
 const CustomerDashboard = () => {
@@ -26,7 +27,7 @@ const CustomerDashboard = () => {
 
   const fetchMenuItems = async () => {
     try {
-      const res = await fetch('http://localhost:8080/api/menu');
+      const res = await fetch(`${API_BASE_URL}/api/menu`);
       if (res.ok) {
         const data = await res.json();
         setMenuItems(data);
@@ -39,7 +40,7 @@ const CustomerDashboard = () => {
   const fetchOrders = async (isSilent = false) => {
     if (!isSilent) setLoading(true);
     try {
-      const res = await authenticatedFetch('http://localhost:8080/api/orders/my');
+      const res = await authenticatedFetch(`${API_BASE_URL}/api/orders/my`);
       if (!res.ok) throw new Error('Failed to fetch orders.');
       const data = await res.json();
       setOrders(data);

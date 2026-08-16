@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, ShoppingBag, Plus, AlertCircle } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const OrderOnline = ({ cart, setCart }) => {
   const navigate = useNavigate();
@@ -18,11 +19,11 @@ const OrderOnline = ({ cart, setCart }) => {
 
   const fetchMenuData = async () => {
     try {
-      const menuRes = await fetch('http://localhost:8080/api/menu');
+      const menuRes = await fetch(`${API_BASE_URL}/api/menu`);
       const menuData = await menuRes.json();
       setMenuItems(menuData);
 
-      const catRes = await fetch('http://localhost:8080/api/menu/categories');
+      const catRes = await fetch(`${API_BASE_URL}/api/menu/categories`);
       const catData = await catRes.json();
       setCategories(catData);
       if (catData.length > 0) {

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE_URL } from '../config';
 import { 
   ShoppingBag, Plus, Minus, Trash2, MapPin, Truck, AlertCircle, 
   CheckCircle, ArrowLeft, ShieldCheck, MapPinned, CreditCard
@@ -470,7 +471,7 @@ const Cart = ({ cart, setCart }) => {
         }))
       };
 
-      const res = await authenticatedFetch('http://localhost:8080/api/orders', {
+      const res = await authenticatedFetch(`${API_BASE_URL}/api/orders`, {
         method: 'POST',
         body: JSON.stringify(orderPayload)
       });
