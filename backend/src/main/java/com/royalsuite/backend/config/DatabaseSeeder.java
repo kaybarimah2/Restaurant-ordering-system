@@ -31,51 +31,55 @@ public class DatabaseSeeder implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         // Seed Admin User
-        if (!userRepository.existsByUsername("admin")) {
-            User admin = User.builder()
-                    .username("admin")
-                    .email("admin@royalsuite.com")
-                    .password(passwordEncoder.encode("adminpassword"))
-                    .role(Role.ADMIN)
-                    .build();
+        {
+            User admin = userRepository.findByUsername("admin").orElse(null);
+            if (admin == null) {
+                admin = User.builder().username("admin").build();
+            }
+            admin.setEmail("admin@royalsuite.com");
+            admin.setPassword(passwordEncoder.encode("adminpassword"));
+            admin.setRole(Role.ADMIN);
             userRepository.save(admin);
-            System.out.println("Admin user seeded successfully!");
+            System.out.println("Admin user seeded/updated successfully!");
         }
 
         // Seed Specific Admin User kaybarimah2
-        if (!userRepository.existsByUsername("kaybarimah2")) {
-            User admin2 = User.builder()
-                    .username("kaybarimah2")
-                    .email("kaybarimah2@gmail.com")
-                    .password(passwordEncoder.encode("Presec@2022"))
-                    .role(Role.ADMIN)
-                    .build();
+        {
+            User admin2 = userRepository.findByUsername("kaybarimah2").orElse(null);
+            if (admin2 == null) {
+                admin2 = User.builder().username("kaybarimah2").build();
+            }
+            admin2.setEmail("kaybarimah2@gmail.com");
+            admin2.setPassword(passwordEncoder.encode("Presec@2022"));
+            admin2.setRole(Role.ADMIN);
             userRepository.save(admin2);
-            System.out.println("Admin user kaybarimah2 seeded successfully!");
+            System.out.println("Admin user kaybarimah2 seeded/updated successfully!");
         }
 
         // Seed Staff User
-        if (!userRepository.existsByUsername("staff")) {
-            User staff = User.builder()
-                    .username("staff")
-                    .email("staff@royalsuite.com")
-                    .password(passwordEncoder.encode("staffpassword"))
-                    .role(Role.STAFF)
-                    .build();
+        {
+            User staff = userRepository.findByUsername("staff").orElse(null);
+            if (staff == null) {
+                staff = User.builder().username("staff").build();
+            }
+            staff.setEmail("staff@royalsuite.com");
+            staff.setPassword(passwordEncoder.encode("staffpassword"));
+            staff.setRole(Role.STAFF);
             userRepository.save(staff);
-            System.out.println("Staff user seeded successfully!");
+            System.out.println("Staff user seeded/updated successfully!");
         }
 
         // Seed Customer User
-        if (!userRepository.existsByUsername("customer")) {
-            User customer = User.builder()
-                    .username("customer")
-                    .email("customer@royalsuite.com")
-                    .password(passwordEncoder.encode("customerpassword"))
-                    .role(Role.CUSTOMER)
-                    .build();
+        {
+            User customer = userRepository.findByUsername("customer").orElse(null);
+            if (customer == null) {
+                customer = User.builder().username("customer").build();
+            }
+            customer.setEmail("customer@royalsuite.com");
+            customer.setPassword(passwordEncoder.encode("customerpassword"));
+            customer.setRole(Role.CUSTOMER);
             userRepository.save(customer);
-            System.out.println("Customer user seeded successfully!");
+            System.out.println("Customer user seeded/updated successfully!");
         }
 
         // Seed Categories
