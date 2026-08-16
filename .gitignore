@@ -1,0 +1,31 @@
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node dependencies
+node_modules/
+dist/
+.env
+.env.local
+
+# Java target
+target/
+*.class
+*.jar
+*.war
+
+# Large tools directory
+tools/
+
+# Antigravity artifacts
+.gemini/
+brain/
+scratch/
+system_generated/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
