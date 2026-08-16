@@ -80,23 +80,23 @@ public class DatabaseSeeder implements CommandLineRunner {
 
         // Seed Categories
         if (categoryRepository.count() == 0) {
-            categoryRepository.save(Category.builder().id(1L).name("Rice Dishes").description("RoyalSuite signature rice dishes and local grain platters").build());
-            categoryRepository.save(Category.builder().id(2L).name("Locals").description("Traditional heritage local favorites refined by our chefs").build());
-            categoryRepository.save(Category.builder().id(3L).name("Sauce/Salad").description("Fresh organic salads and house-blend gourmet sauces").build());
-            categoryRepository.save(Category.builder().id(4L).name("Smoothies/Shawarma").description("Chilled handcrafted smoothies and spiced wraps").build());
-            categoryRepository.save(Category.builder().id(5L).name("Waffle/Pancakes").description("Gourmet sweet waffles and fluffy pancake stacks").build());
-            categoryRepository.save(Category.builder().id(6L).name("Birthday Packages").description("Curated catering platters and bundle boxes for events").build());
+            categoryRepository.save(Category.builder().name("Rice Dishes").description("RoyalSuite signature rice dishes and local grain platters").build());
+            categoryRepository.save(Category.builder().name("Locals").description("Traditional heritage local favorites refined by our chefs").build());
+            categoryRepository.save(Category.builder().name("Sauce/Salad").description("Fresh organic salads and house-blend gourmet sauces").build());
+            categoryRepository.save(Category.builder().name("Smoothies/Shawarma").description("Chilled handcrafted smoothies and spiced wraps").build());
+            categoryRepository.save(Category.builder().name("Waffle/Pancakes").description("Gourmet sweet waffles and fluffy pancake stacks").build());
+            categoryRepository.save(Category.builder().name("Birthday Packages").description("Curated catering platters and bundle boxes for events").build());
             System.out.println("Categories seeded successfully!");
         }
 
         // Seed Menu Items
         if (menuItemRepository.count() == 0) {
-            Category cat1 = categoryRepository.findById(1L).orElse(null);
-            Category cat2 = categoryRepository.findById(2L).orElse(null);
-            Category cat3 = categoryRepository.findById(3L).orElse(null);
-            Category cat4 = categoryRepository.findById(4L).orElse(null);
-            Category cat5 = categoryRepository.findById(5L).orElse(null);
-            Category cat6 = categoryRepository.findById(6L).orElse(null);
+            Category cat1 = categoryRepository.findByName("Rice Dishes").orElse(null);
+            Category cat2 = categoryRepository.findByName("Locals").orElse(null);
+            Category cat3 = categoryRepository.findByName("Sauce/Salad").orElse(null);
+            Category cat4 = categoryRepository.findByName("Smoothies/Shawarma").orElse(null);
+            Category cat5 = categoryRepository.findByName("Waffle/Pancakes").orElse(null);
+            Category cat6 = categoryRepository.findByName("Birthday Packages").orElse(null);
 
             // Category 1: Rice Dishes
             menuItemRepository.save(MenuItem.builder().category(cat1).name("Royal Crown Jollof").description("Rich slow-cooked rice in a savory spiced tomato reduction, topped with fresh herbs").price(new BigDecimal("75.00")).isAvailable(true).imageUrl("https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=500&auto=format&fit=crop&q=60").build());
