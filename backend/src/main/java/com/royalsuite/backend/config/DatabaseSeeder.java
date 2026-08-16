@@ -80,12 +80,12 @@ public class DatabaseSeeder implements CommandLineRunner {
 
         // Seed Categories
         if (categoryRepository.count() == 0) {
-            categoryRepository.save(new Category(1L, "Rice Dishes", "RoyalSuite signature rice dishes and local grain platters"));
-            categoryRepository.save(new Category(2L, "Locals", "Traditional heritage local favorites refined by our chefs"));
-            categoryRepository.save(new Category(3L, "Sauce/Salad", "Fresh organic salads and house-blend gourmet sauces"));
-            categoryRepository.save(new Category(4L, "Smoothies/Shawarma", "Chilled handcrafted smoothies and spiced wraps"));
-            categoryRepository.save(new Category(5L, "Waffle/Pancakes", "Gourmet sweet waffles and fluffy pancake stacks"));
-            categoryRepository.save(new Category(6L, "Birthday Packages", "Curated catering platters and bundle boxes for events"));
+            categoryRepository.save(Category.builder().id(1L).name("Rice Dishes").description("RoyalSuite signature rice dishes and local grain platters").build());
+            categoryRepository.save(Category.builder().id(2L).name("Locals").description("Traditional heritage local favorites refined by our chefs").build());
+            categoryRepository.save(Category.builder().id(3L).name("Sauce/Salad").description("Fresh organic salads and house-blend gourmet sauces").build());
+            categoryRepository.save(Category.builder().id(4L).name("Smoothies/Shawarma").description("Chilled handcrafted smoothies and spiced wraps").build());
+            categoryRepository.save(Category.builder().id(5L).name("Waffle/Pancakes").description("Gourmet sweet waffles and fluffy pancake stacks").build());
+            categoryRepository.save(Category.builder().id(6L).name("Birthday Packages").description("Curated catering platters and bundle boxes for events").build());
             System.out.println("Categories seeded successfully!");
         }
 
