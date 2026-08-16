@@ -1045,7 +1045,7 @@ const AdminDashboard = () => {
 
       {/* ==================== TAB 5: RIDERS MANAGEMENT ==================== */}
       {activeTab === 'riders' && (
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '2rem', alignItems: 'start' }}>
+        <div className="admin-riders-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '2rem', alignItems: 'start' }}>
           {/* Add Rider Form */}
           <div className="card" style={{ padding: '2rem' }}>
             <div className="flex align-center gap-2" style={{ marginBottom: '1.5rem', borderBottom: '1px solid hsl(var(--border-color))', paddingBottom: '1rem' }}>

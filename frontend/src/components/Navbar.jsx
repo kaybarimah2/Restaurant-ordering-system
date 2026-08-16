@@ -1,16 +1,22 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { ShoppingBag, LogOut, ChefHat, BarChart2, ClipboardList, Settings, User } from 'lucide-react';
+import { ShoppingBag, LogOut, ChefHat, BarChart2, ClipboardList, Settings, User, Menu, X } from 'lucide-react';
 
 const Navbar = ({ cartCount, onCartClick }) => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
 
   const handleLogout = () => {
     logout();
     navigate('/login');
+    setMobileMenuOpen(false);
   };
 
   const handleScrollTo = (e, targetId) => {
@@ -35,7 +41,7 @@ const Navbar = ({ cartCount, onCartClick }) => {
   return (
     <header style={styles.headerWrapper}>
       {/* 1. Top Black Bar (Exactly 50px tall) */}
-      <div style={styles.topBlackBar}>
+      <div style={styles.topBlackBar} className="navbar-top-black-bar">
         <div className="flex align-center justify-between" style={styles.topBarContainer}>
           <div style={styles.topBarLeft}>
             <Link to="/order-online" style={styles.topBarLink}>ORDER ONLINE NOW</Link>
@@ -67,9 +73,9 @@ const Navbar = ({ cartCount, onCartClick }) => {
       </div>
 
       {/* 2. Main White Navigation Bar (Exactly 110px tall) */}
-      <div style={styles.mainWhiteBar}>
-        <div className="flex align-center justify-between" style={styles.mainBarContainer}>
-          
+      <div style={styles.mainWhiteBar} className="navbar-main-white-bar">
+        <div className="flex align-center justify-between navbar-main-bar-container" style={styles.mainBarContainer}>
+
           {/* Logo (Left, 30px bold font) */}
           <Link to="/" style={styles.logoContainer}>
             <div style={styles.logoIconBg}>
@@ -82,7 +88,7 @@ const Navbar = ({ cartCount, onCartClick }) => {
           </Link>
 
           {/* Navigation Links (Center, spaced at exactly 70px) */}
-          <div className="flex align-center" style={styles.navMenuCenter}>
+          <div className="flex align-center navbar-desktop-links" style={styles.navMenuCenter}>
             <Link to="/about" style={location.pathname === '/about' ? styles.activeNavLink : styles.navLink}>About</Link>
             <Link to="/menu" style={location.pathname === '/menu' ? styles.activeNavLink : styles.navLink}>Menu</Link>
             
@@ -107,8 +113,8 @@ const Navbar = ({ cartCount, onCartClick }) => {
           <div className="flex align-center" style={styles.actionsRight}>
             {(!user || user.role === 'CUSTOMER') && (
               <>
-                <Link to="/order-online" style={styles.primaryCtaBtn}>Order Online</Link>
-                
+                <Link to="/order-online" style={styles.primaryCtaBtn} className="navbar-order-cta">Order Online</Link>
+
                 {/* Cart Icon Button */}
                 <button onClick={() => navigate('/cart')} style={styles.cartButton}>
                   <ShoppingBag size={24} />
@@ -118,10 +124,86 @@ const Navbar = ({ cartCount, onCartClick }) => {
                 </button>
               </>
             )}
+
+            {/* Hamburger Toggle (mobile only) */}
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="navbar-hamburger-btn"
+              aria-label="Open menu"
+              style={{ background: 'none', border: 'none', color: '#000000', cursor: 'pointer', padding: '0.4rem' }}
+            >
+              <Menu size={26} />
+            </button>
           </div>
 
         </div>
       </div>
+
+      {/* Mobile Slide-Out Menu */}
+      {mobileMenuOpen && (
+        <>
+          <div className="navbar-mobile-overlay" onClick={() => setMobileMenuOpen(false)} />
+          <div className="navbar-mobile-drawer">
+            <div className="flex align-center justify-between" style={{ marginBottom: '1.5rem' }}>
+              <span style={{ fontWeight: 800, fontSize: '1.1rem', color: '#1a1a1a' }}>Menu</span>
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close menu"
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#1a1a1a', padding: '0.4rem' }}
+              >
+                <X size={24} />
+              </button>
+            </div>
+
+            <div className="flex flex-col">
+              <Link to="/about" className="navbar-drawer-link" onClick={() => setMobileMenuOpen(false)}>About</Link>
+              <Link to="/menu" className="navbar-drawer-link" onClick={() => setMobileMenuOpen(false)}>Menu</Link>
+
+              {user && user.role === 'CUSTOMER' && (
+                <Link to="/orders" className="navbar-drawer-link" onClick={() => setMobileMenuOpen(false)}>My Orders</Link>
+              )}
+
+              {user && user.role === 'STAFF' && (
+                <Link to="/orders-board" className="navbar-drawer-link" onClick={() => setMobileMenuOpen(false)}>Process Orders</Link>
+              )}
+
+              {user && user.role === 'ADMIN' && (
+                <>
+                  <Link to="/admin-dashboard" className="navbar-drawer-link" onClick={() => setMobileMenuOpen(false)}>Analytics</Link>
+                  <Link to="/orders-board" className="navbar-drawer-link" onClick={() => setMobileMenuOpen(false)}>Orders Board</Link>
+                  <Link to="/menu-management" className="navbar-drawer-link" onClick={() => setMobileMenuOpen(false)}>Menu Editor</Link>
+                </>
+              )}
+
+              {(!user || user.role === 'CUSTOMER') && (
+                <Link to="/order-online" className="navbar-drawer-cta" onClick={() => setMobileMenuOpen(false)}>Order Online</Link>
+              )}
+            </div>
+
+            <div className="navbar-drawer-divider" />
+
+            {user ? (
+              <div className="flex flex-col" style={{ gap: '0.85rem' }}>
+                <div className="flex align-center gap-2">
+                  <div style={{ ...styles.userCircle, backgroundColor: '#f1f5f9', color: '#1a1a1a' }}>
+                    <User size={12} />
+                  </div>
+                  <span style={{ color: '#1a1a1a', fontWeight: 600, fontSize: '0.9rem' }}>{user.username}</span>
+                  <span style={styles.topRoleBadge}>{user.role}</span>
+                </div>
+                <button onClick={handleLogout} className="navbar-drawer-logout">
+                  <LogOut size={14} /> Logout
+                </button>
+              </div>
+            ) : (
+              <div className="flex flex-col" style={{ gap: '0.5rem' }}>
+                <Link to="/login" className="navbar-drawer-link" onClick={() => setMobileMenuOpen(false)}>Log In</Link>
+                <Link to="/register" className="navbar-drawer-link" onClick={() => setMobileMenuOpen(false)}>Create Account</Link>
+              </div>
+            )}
+          </div>
+        </>
+      )}
     </header>
   );
 };

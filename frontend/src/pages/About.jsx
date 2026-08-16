@@ -14,7 +14,7 @@ const About = () => {
         <div style={styles.heroOverlay}></div>
       </div>
 
-      <div style={styles.aboutContainer}>
+      <div style={styles.aboutContainer} className="about-container">
         
         {/* 4. Brand Intro Headline Area */}
         <div style={styles.brandTitleArea}>
@@ -68,7 +68,7 @@ const About = () => {
         </div>
 
         {/* 9. Contact + Map Block (Two-Column Feature Block) */}
-        <div style={styles.contactMapBlock}>
+        <div style={styles.contactMapBlock} className="about-contact-map-block">
           
           {/* Left Column: Contact details */}
           <div style={styles.contactColumn}>

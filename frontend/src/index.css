@@ -472,6 +472,147 @@ a:hover {
   }
 }
 
+/* --- Navbar Responsive (Mobile Hamburger Menu) --- */
+.navbar-hamburger-btn {
+  display: none;
+}
+
+.navbar-mobile-overlay {
+  display: none;
+}
+
+.navbar-mobile-drawer {
+  display: none;
+}
+
+.navbar-drawer-link {
+  display: block;
+  padding: 0.85rem 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  text-decoration: none;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.navbar-drawer-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.85rem;
+  padding: 0.75rem 1rem;
+  background-color: #E53238;
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.navbar-drawer-divider {
+  height: 1px;
+  background-color: #e2e8f0;
+  margin: 1.25rem 0;
+}
+
+.navbar-drawer-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  color: #E53238;
+  font-weight: 600;
+  cursor: pointer;
+  width: fit-content;
+}
+
+@media (max-width: 768px) {
+  .navbar-top-black-bar {
+    display: none !important;
+  }
+
+  .navbar-main-white-bar {
+    height: 70px;
+  }
+
+  .navbar-main-bar-container {
+    padding: 0 16px !important;
+  }
+
+  .navbar-desktop-links {
+    display: none !important;
+  }
+
+  .navbar-order-cta {
+    display: none !important;
+  }
+
+  .navbar-hamburger-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navbar-mobile-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 350;
+  }
+
+  .navbar-mobile-drawer {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 82%;
+    max-width: 320px;
+    background-color: #ffffff;
+    z-index: 400;
+    padding: 1.5rem;
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+  }
+}
+
+/* --- Dashboard / Page Two-Column Grid Responsive Overrides --- */
+@media (max-width: 768px) {
+  .admin-riders-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .cart-delivery-fields-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-container {
+    padding: 0 1.25rem !important;
+  }
+  .about-contact-map-block {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .staff-kanban-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .staff-kanban-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 /* --- Persistent Bottom Cart Bar --- */
 .floating-cart-bar {
   position: fixed;

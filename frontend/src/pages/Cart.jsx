@@ -721,7 +721,7 @@ const Cart = ({ cart, setCart }) => {
                     </div>
                   )}
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginTop: '1rem' }}>
+                  <div className="cart-delivery-fields-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginTop: '1rem' }}>
                     <div>
                       <label style={styles.inputLabel}>Apartment / Suite / Unit #</label>
                       <input

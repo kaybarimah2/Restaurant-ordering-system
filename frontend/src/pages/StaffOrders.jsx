@@ -138,7 +138,7 @@ const StaffOrders = () => {
       )}
 
       {/* Kanban Grid (4 columns) */}
-      <div style={styles.kanbanGrid}>
+      <div style={styles.kanbanGrid} className="staff-kanban-grid">
         
         {/* Column 1: New/Placed */}
         <div style={styles.column}>
