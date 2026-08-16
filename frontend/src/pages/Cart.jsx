@@ -567,7 +567,7 @@ const Cart = ({ cart, setCart }) => {
         <h1 style={styles.pageTitle}>Your Checkout Basket</h1>
 
         {error && (
-          <div style={styles.alertBoxDanger} className="flex align-center gap-2">
+          <div className="alert-danger">
             <AlertCircle size={18} />
             <span>{error}</span>
           </div>
@@ -605,14 +605,14 @@ const Cart = ({ cart, setCart }) => {
 
                     {/* Quantity & Delete Controls */}
                     <div className="flex align-center gap-2">
-                      <button onClick={() => updateCartQty(item.menuItem.id, -1)} style={styles.qtyBtn}>
+                      <button onClick={() => updateCartQty(item.menuItem.id, -1)} style={styles.qtyBtn} className="icon-btn">
                         <Minus size={12} />
                       </button>
                       <span style={styles.qtyText}>{item.quantity}</span>
-                      <button onClick={() => updateCartQty(item.menuItem.id, 1)} style={styles.qtyBtn}>
+                      <button onClick={() => updateCartQty(item.menuItem.id, 1)} style={styles.qtyBtn} className="icon-btn">
                         <Plus size={12} />
                       </button>
-                      <button onClick={() => removeFromCart(item.menuItem.id)} style={styles.deleteBtn} title="Remove from basket">
+                      <button onClick={() => removeFromCart(item.menuItem.id)} style={{ ...styles.deleteBtn, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }} className="icon-btn icon-btn-danger" title="Remove from basket">
                         <Trash2 size={16} />
                       </button>
                     </div>
@@ -995,12 +995,12 @@ const Cart = ({ cart, setCart }) => {
 
       {/* Guest Authentication modal */}
       {showAuthModal && (
-        <div style={styles.modalOverlay} onClick={() => setShowAuthModal(false)}>
-          <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
-            
+        <div className="modal-overlay" onClick={() => setShowAuthModal(false)}>
+          <div className="modal-panel" style={{ maxWidth: '420px', padding: '2rem' }} onClick={(e) => e.stopPropagation()}>
+
             <div style={styles.modalHeader} className="flex justify-between align-center">
               <h3 style={{ color: 'white', margin: 0, fontWeight: 700 }}>Checkout Sign-In</h3>
-              <button onClick={() => setShowAuthModal(false)} style={styles.closeBtn}>×</button>
+              <button onClick={() => setShowAuthModal(false)} className="icon-btn" style={{ ...styles.closeBtn, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px' }}>×</button>
             </div>
 
             <div style={styles.modalTabs}>
@@ -1019,7 +1019,7 @@ const Cart = ({ cart, setCart }) => {
             </div>
 
             {authError && (
-              <div style={styles.alertBoxDanger} className="flex align-center gap-2">
+              <div className="alert-danger">
                 <AlertCircle size={16} />
                 <span>{authError}</span>
               </div>
@@ -1353,27 +1353,6 @@ const styles = {
     maxWidth: '560px',
     margin: '0 auto',
   },
-  modalOverlay: {
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    width: '100vw',
-    height: '100vh',
-    backgroundColor: 'rgba(0, 0, 0, 0.75)',
-    zIndex: 300,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  modal: {
-    width: '90%',
-    maxWidth: '420px',
-    backgroundColor: 'hsl(var(--bg-secondary))',
-    border: '1px solid hsl(var(--border-color) / 0.5)',
-    borderRadius: 'var(--radius-lg)',
-    padding: '2rem',
-    boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
-  },
   modalHeader: {
     borderBottom: '1px solid hsl(var(--border-color) / 0.3)',
     paddingBottom: '0.75rem',
@@ -1412,17 +1391,6 @@ const styles = {
     fontSize: '0.9rem',
     borderBottom: '2px solid hsl(var(--accent-gold))',
     paddingBottom: '0.25rem',
-  },
-  alertBoxDanger: {
-    backgroundColor: 'hsl(var(--color-danger) / 0.1)',
-    border: '1px solid hsl(var(--color-danger) / 0.2)',
-    color: 'hsl(var(--color-danger))',
-    padding: '0.75rem 1rem',
-    borderRadius: 'var(--radius-md)',
-    fontSize: '0.85rem',
-    fontWeight: 600,
-    marginBottom: '1.5rem',
-    textAlign: 'left',
   },
 };
 

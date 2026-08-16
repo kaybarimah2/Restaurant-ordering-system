@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, ShoppingBag, Plus, AlertCircle } from 'lucide-react';
+import { Search, ShoppingBag, Plus, AlertCircle, Loader2 } from 'lucide-react';
 import { API_BASE_URL } from '../config';
 
 const OrderOnline = ({ cart, setCart }) => {
@@ -12,6 +12,7 @@ const OrderOnline = ({ cart, setCart }) => {
   const [selectedCategoryId, setSelectedCategoryId] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchMenuData();
@@ -31,6 +32,8 @@ const OrderOnline = ({ cart, setCart }) => {
       }
     } catch (err) {
       setError('Failed to fetch menu items. Please ensure the backend server is running.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -102,6 +105,7 @@ const OrderOnline = ({ cart, setCart }) => {
                 key={cat.id}
                 onClick={() => setSelectedCategoryId(cat.id)}
                 style={selectedCategoryId === cat.id ? styles.activeCategoryTab : styles.categoryTab}
+                className={selectedCategoryId === cat.id ? '' : 'category-tab'}
               >
                 {cat.name}
               </button>
@@ -116,22 +120,29 @@ const OrderOnline = ({ cart, setCart }) => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={styles.searchInput}
+              className="search-input"
             />
           </div>
         </div>
 
         {error && (
-          <div style={styles.alertBoxDanger}>{error}</div>
+          <div className="alert-danger">{error}</div>
         )}
 
         {/* Menu Items Card Grid (4 columns) */}
+        {loading ? (
+          <div style={{ textAlign: 'center', padding: '5rem 1rem' }}>
+            <Loader2 className="spin-anim" size={28} style={{ color: 'hsl(var(--accent-gold))', marginBottom: '0.75rem' }} />
+            <p style={{ color: 'hsl(var(--text-secondary))' }}>Loading menu...</p>
+          </div>
+        ) : (
         <div style={styles.menuCardGrid}>
           {filteredItems.length > 0 ? (
             filteredItems.map((item, idx) => (
-              <div 
-                key={item.id} 
+              <div
+                key={item.id}
                 style={styles.productCard}
-                className="product-card-hover-trigger"
+                className="product-card-hover"
               >
                 {/* Image Section */}
                 <div style={{ 
@@ -157,26 +168,29 @@ const OrderOnline = ({ cart, setCart }) => {
                       <div onClick={(e) => e.stopPropagation()} style={{ display: 'flex', alignItems: 'center' }}>
                         {getItemQuantity(item.id) > 0 ? (
                           <div style={styles.stepperContainer}>
-                            <button 
-                              onClick={() => updateQuantity(item.id, -1)} 
+                            <button
+                              onClick={() => updateQuantity(item.id, -1)}
                               style={styles.stepperBtn}
+                              className="stepper-btn"
                               title="Decrease quantity"
                             >
                               -
                             </button>
                             <span style={styles.stepperQty}>{getItemQuantity(item.id)}</span>
-                            <button 
-                              onClick={() => addToCart(item)} 
+                            <button
+                              onClick={() => addToCart(item)}
                               style={styles.stepperBtn}
+                              className="stepper-btn"
                               title="Increase quantity"
                             >
                               +
                             </button>
                           </div>
                         ) : (
-                          <button 
-                            onClick={() => addToCart(item)} 
+                          <button
+                            onClick={() => addToCart(item)}
                             style={styles.plusBtn}
+                            className="plus-btn"
                             title="Add to cart"
                           >
                             +
@@ -190,22 +204,24 @@ const OrderOnline = ({ cart, setCart }) => {
             ))
           ) : (
             <div style={styles.emptyGridState}>
+              <Search size={36} style={{ color: 'hsl(var(--text-muted))', marginBottom: '0.75rem' }} />
               <p>No catalog products match your selection.</p>
             </div>
           )}
         </div>
+        )}
 
       </div>
 
       {/* Floating Bottom View Cart Bar (shows if items > 0) */}
       {cartCount > 0 && (
-        <button style={styles.floatingCartBar} onClick={() => navigate('/cart')}>
+        <button className="floating-cart-bar" onClick={() => navigate('/cart')}>
           <span className="flex align-center gap-2">
             <ShoppingBag size={18} /> View Basket
           </span>
           <div className="flex align-center gap-2">
             <span>GH₵{getCartTotal().toFixed(2)}</span>
-            <div style={styles.floatingCartBadge}>{cartCount}</div>
+            <div className="floating-cart-badge">{cartCount}</div>
           </div>
         </button>
       )}
@@ -395,51 +411,6 @@ const styles = {
     textAlign: 'center',
     padding: '5rem 2rem',
     color: '#64748b',
-  },
-  floatingCartBar: {
-    position: 'fixed',
-    bottom: '24px',
-    left: '50%',
-    transform: 'translateX(-50%)',
-    backgroundColor: '#E53238',
-    color: '#FFFFFF',
-    border: 'none',
-    borderRadius: '999px',
-    padding: '12px 28px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    width: '90%',
-    maxWidth: '450px',
-    boxShadow: '0 10px 25px rgba(229, 50, 56, 0.3)',
-    cursor: 'pointer',
-    zIndex: 150,
-    fontSize: '0.95rem',
-    fontWeight: 700,
-    transition: 'all 0.2s ease',
-  },
-  floatingCartBadge: {
-    backgroundColor: '#FFFFFF',
-    color: '#E53238',
-    borderRadius: '50%',
-    width: '24px',
-    height: '24px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontWeight: 800,
-    fontSize: '0.8rem',
-  },
-  alertBoxDanger: {
-    backgroundColor: '#fef2f2',
-    border: '1px solid #fecaca',
-    color: '#ef4444',
-    padding: '0.75rem 1rem',
-    borderRadius: '10px',
-    fontSize: '0.85rem',
-    fontWeight: 600,
-    marginBottom: '1.5rem',
-    textAlign: 'left',
   },
   plusBtn: {
     backgroundColor: 'hsl(var(--accent-gold))',

@@ -130,7 +130,7 @@ const StaffOrders = () => {
       </div>
 
       {error && (
-        <div style={styles.alertDanger} className="flex align-center gap-2">
+        <div className="alert-danger">
           <AlertCircle size={18} />
           <span>{error}</span>
           <button onClick={() => setError('')} className="btn btn-secondary btn-sm" style={{ marginLeft: 'auto' }}>X</button>
@@ -518,16 +518,6 @@ const styles = {
     color: 'hsl(var(--text-muted))',
     padding: '2.5rem 1rem',
     fontSize: '0.85rem',
-  },
-  alertDanger: {
-    backgroundColor: 'hsl(var(--color-danger) / 0.1)',
-    border: '1px solid hsl(var(--color-danger) / 0.2)',
-    color: 'hsl(var(--color-danger))',
-    padding: '0.75rem 1rem',
-    borderRadius: 'var(--radius-md)',
-    fontSize: '0.85rem',
-    fontWeight: 500,
-    marginBottom: '1.5rem',
   },
 };
 

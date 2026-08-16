@@ -44,7 +44,7 @@ const Navbar = ({ cartCount, onCartClick }) => {
       <div style={styles.topBlackBar} className="navbar-top-black-bar">
         <div className="flex align-center justify-between" style={styles.topBarContainer}>
           <div style={styles.topBarLeft}>
-            <Link to="/order-online" style={styles.topBarLink}>ORDER ONLINE NOW</Link>
+            <Link to="/order-online" style={styles.topBarLink} className="navbar-top-link">ORDER ONLINE NOW</Link>
           </div>
           
           <div style={styles.topBarRight} className="flex align-center gap-3">
@@ -57,15 +57,15 @@ const Navbar = ({ cartCount, onCartClick }) => {
                 <span style={styles.topRoleBadge}>
                   {user.role}
                 </span>
-                <button onClick={handleLogout} style={styles.topLogoutBtn} className="flex align-center gap-1">
+                <button onClick={handleLogout} style={styles.topLogoutBtn} className="flex align-center gap-1 navbar-logout-btn">
                   <LogOut size={12} /> Logout
                 </button>
               </div>
             ) : (
               <div className="flex align-center gap-2">
-                <Link to="/login" style={styles.topBarLink}>LOG IN</Link>
+                <Link to="/login" style={styles.topBarLink} className="navbar-top-link">LOG IN</Link>
                 <span style={{ color: '#555', fontSize: '0.75rem' }}>|</span>
-                <Link to="/register" style={styles.topBarLink}>CREATE ACCOUNT</Link>
+                <Link to="/register" style={styles.topBarLink} className="navbar-top-link">CREATE ACCOUNT</Link>
               </div>
             )}
           </div>
@@ -89,22 +89,22 @@ const Navbar = ({ cartCount, onCartClick }) => {
 
           {/* Navigation Links (Center, spaced at exactly 70px) */}
           <div className="flex align-center navbar-desktop-links" style={styles.navMenuCenter}>
-            <Link to="/about" style={location.pathname === '/about' ? styles.activeNavLink : styles.navLink}>About</Link>
-            <Link to="/menu" style={location.pathname === '/menu' ? styles.activeNavLink : styles.navLink}>Menu</Link>
-            
+            <Link to="/about" style={location.pathname === '/about' ? styles.activeNavLink : styles.navLink} className={location.pathname === '/about' ? '' : 'navbar-nav-link'}>About</Link>
+            <Link to="/menu" style={location.pathname === '/menu' ? styles.activeNavLink : styles.navLink} className={location.pathname === '/menu' ? '' : 'navbar-nav-link'}>Menu</Link>
+
             {user && user.role === 'CUSTOMER' && (
-              <Link to="/orders" style={location.pathname === '/orders' ? styles.activeNavLink : styles.navLink}>My Orders</Link>
+              <Link to="/orders" style={location.pathname === '/orders' ? styles.activeNavLink : styles.navLink} className={location.pathname === '/orders' ? '' : 'navbar-nav-link'}>My Orders</Link>
             )}
 
             {user && user.role === 'STAFF' && (
-              <Link to="/orders-board" style={location.pathname === '/orders-board' ? styles.activeNavLink : styles.navLink}>Process Orders</Link>
+              <Link to="/orders-board" style={location.pathname === '/orders-board' ? styles.activeNavLink : styles.navLink} className={location.pathname === '/orders-board' ? '' : 'navbar-nav-link'}>Process Orders</Link>
             )}
 
             {user && user.role === 'ADMIN' && (
               <>
-                <Link to="/admin-dashboard" style={location.pathname === '/admin-dashboard' ? styles.activeNavLink : styles.navLink}>Analytics</Link>
-                <Link to="/orders-board" style={location.pathname === '/orders-board' ? styles.activeNavLink : styles.navLink}>Orders Board</Link>
-                <Link to="/menu-management" style={location.pathname === '/menu-management' ? styles.activeNavLink : styles.navLink}>Menu Editor</Link>
+                <Link to="/admin-dashboard" style={location.pathname === '/admin-dashboard' ? styles.activeNavLink : styles.navLink} className={location.pathname === '/admin-dashboard' ? '' : 'navbar-nav-link'}>Analytics</Link>
+                <Link to="/orders-board" style={location.pathname === '/orders-board' ? styles.activeNavLink : styles.navLink} className={location.pathname === '/orders-board' ? '' : 'navbar-nav-link'}>Orders Board</Link>
+                <Link to="/menu-management" style={location.pathname === '/menu-management' ? styles.activeNavLink : styles.navLink} className={location.pathname === '/menu-management' ? '' : 'navbar-nav-link'}>Menu Editor</Link>
               </>
             )}
           </div>
@@ -113,10 +113,10 @@ const Navbar = ({ cartCount, onCartClick }) => {
           <div className="flex align-center" style={styles.actionsRight}>
             {(!user || user.role === 'CUSTOMER') && (
               <>
-                <Link to="/order-online" style={styles.primaryCtaBtn} className="navbar-order-cta">Order Online</Link>
+                <Link to="/order-online" style={styles.primaryCtaBtn} className="navbar-order-cta navbar-cta-btn">Order Online</Link>
 
                 {/* Cart Icon Button */}
-                <button onClick={() => navigate('/cart')} style={styles.cartButton}>
+                <button onClick={() => navigate('/cart')} style={styles.cartButton} className="navbar-cart-btn">
                   <ShoppingBag size={24} />
                   {cartCount > 0 && (
                     <span style={styles.cartBadge}>{cartCount}</span>
@@ -128,7 +128,7 @@ const Navbar = ({ cartCount, onCartClick }) => {
             {/* Hamburger Toggle (mobile only) */}
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="navbar-hamburger-btn"
+              className="navbar-hamburger-btn icon-btn"
               aria-label="Open menu"
               style={{ background: 'none', border: 'none', color: '#000000', cursor: 'pointer', padding: '0.4rem' }}
             >
@@ -149,7 +149,8 @@ const Navbar = ({ cartCount, onCartClick }) => {
               <button
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close menu"
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#1a1a1a', padding: '0.4rem' }}
+                className="icon-btn"
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#1a1a1a', padding: '0.4rem', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
               >
                 <X size={24} />
               </button>
@@ -239,9 +240,6 @@ const styles = {
     letterSpacing: '0.05em',
     textDecoration: 'none',
     transition: 'color 0.2s ease',
-    '&:hover': {
-      color: '#E53238',
-    }
   },
   topBarRight: {
     display: 'flex',
@@ -280,9 +278,6 @@ const styles = {
     padding: '0.2rem 0.4rem',
     marginLeft: '0.25rem',
     transition: 'color 0.2s ease',
-    '&:hover': {
-      color: '#E53238',
-    }
   },
   mainWhiteBar: {
     height: '110px',
@@ -337,9 +332,6 @@ const styles = {
     textDecoration: 'none',
     padding: '0.5rem 0.25rem',
     transition: 'color 0.2s ease',
-    '&:hover': {
-      color: '#E53238',
-    }
   },
   activeNavLink: {
     color: '#E53238',
@@ -353,25 +345,6 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '20px', // Exact Action Buttons Spacing
-  },
-  outlinedBtn: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'transparent',
-    border: '2px solid #000000',
-    borderRadius: '25px',
-    color: '#000000',
-    cursor: 'pointer',
-    fontSize: '0.9rem',
-    fontWeight: 400,
-    padding: '0.55rem 1.15rem',
-    textDecoration: 'none',
-    height: '44px',
-    transition: 'all 0.2s ease',
-    '&:hover': {
-      backgroundColor: '#f8fafc',
-    }
   },
   primaryCtaBtn: {
     display: 'inline-flex',
@@ -389,9 +362,6 @@ const styles = {
     height: '44px',
     transition: 'background-color 0.2s ease',
     boxShadow: '0 4px 10px rgba(229, 50, 56, 0.2)',
-    '&:hover': {
-      backgroundColor: '#c1272c',
-    }
   },
   cartButton: {
     background: 'none',
@@ -404,9 +374,6 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'center',
     transition: 'color 0.2s ease',
-    '&:hover': {
-      color: '#E53238',
-    }
   },
   cartBadge: {
     position: 'absolute',

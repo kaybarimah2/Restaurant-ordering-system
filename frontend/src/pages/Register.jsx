@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Coffee, Mail, Lock, User, Shield } from 'lucide-react';
+import { Coffee, Mail, Lock, User, Loader2 } from 'lucide-react';
 
 const Register = () => {
   const [username, setUsername] = useState('');
@@ -68,13 +68,13 @@ const Register = () => {
         </div>
 
         {error && (
-          <div style={styles.alertDanger}>
+          <div className="alert-danger">
             <span>{error}</span>
           </div>
         )}
 
         {success && (
-          <div style={styles.alertSuccess}>
+          <div className="alert-success">
             <span>{success}</span>
           </div>
         )}
@@ -112,8 +112,6 @@ const Register = () => {
             </div>
           </div>
 
-
-
           <div className="form-group">
             <label className="form-label">Password</label>
             <div style={styles.inputWrapper}>
@@ -148,10 +146,11 @@ const Register = () => {
 
           <button
             type="submit"
-            className="btn btn-primary"
+            className="btn btn-primary flex align-center justify-center gap-2"
             style={{ width: '100%', padding: '0.75rem' }}
             disabled={loading}
           >
+            {loading && <Loader2 className="spin-anim" size={16} />}
             {loading ? 'Creating account...' : 'Register'}
           </button>
         </form>
@@ -176,26 +175,6 @@ const styles = {
     left: '1rem',
     color: 'hsl(var(--text-muted))',
     zIndex: 10,
-  },
-  alertDanger: {
-    backgroundColor: 'hsl(var(--color-danger) / 0.1)',
-    border: '1px solid hsl(var(--color-danger) / 0.2)',
-    color: 'hsl(var(--color-danger))',
-    padding: '0.75rem 1rem',
-    borderRadius: 'var(--radius-md)',
-    fontSize: '0.85rem',
-    marginBottom: '1.25rem',
-    fontWeight: 500,
-  },
-  alertSuccess: {
-    backgroundColor: 'hsl(var(--color-success) / 0.1)',
-    border: '1px solid hsl(var(--color-success) / 0.2)',
-    color: 'hsl(var(--color-success))',
-    padding: '0.75rem 1rem',
-    borderRadius: 'var(--radius-md)',
-    fontSize: '0.85rem',
-    marginBottom: '1.25rem',
-    fontWeight: 500,
   },
 };
 

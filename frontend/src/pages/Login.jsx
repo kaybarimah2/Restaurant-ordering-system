@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Coffee, Key, User } from 'lucide-react';
+import { Coffee, Key, User, Loader2 } from 'lucide-react';
 
 const Login = () => {
   const [username, setUsername] = useState('');
@@ -48,7 +48,7 @@ const Login = () => {
         </div>
 
         {error && (
-          <div style={styles.errorAlert}>
+          <div className="alert-danger">
             <span>{error}</span>
           </div>
         )}
@@ -88,10 +88,11 @@ const Login = () => {
 
           <button
             type="submit"
-            className="btn btn-primary"
+            className="btn btn-primary flex align-center justify-center gap-2"
             style={{ width: '100%', padding: '0.75rem' }}
             disabled={loading}
           >
+            {loading && <Loader2 className="spin-anim" size={16} />}
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
@@ -115,16 +116,6 @@ const styles = {
     position: 'absolute',
     left: '1rem',
     color: 'hsl(var(--text-muted))',
-  },
-  errorAlert: {
-    backgroundColor: 'hsl(var(--color-danger) / 0.1)',
-    border: '1px solid hsl(var(--color-danger) / 0.2)',
-    color: 'hsl(var(--color-danger))',
-    padding: '0.75rem 1rem',
-    borderRadius: 'var(--radius-md)',
-    fontSize: '0.85rem',
-    marginBottom: '1.25rem',
-    fontWeight: 500,
   },
 };
 

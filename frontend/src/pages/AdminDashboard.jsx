@@ -4,7 +4,7 @@ import { API_BASE_URL } from '../config';
 import { 
   DollarSign, ShoppingBag, Clock, ClipboardCheck, BarChart3, TrendingUp, 
   Layers, UserPlus, Filter, Calendar, Plus, Edit2, Trash2, X, 
-  ChevronDown, ChevronUp, Check, AlertCircle, Truck 
+  ChevronDown, Check, AlertCircle, Truck
 } from 'lucide-react';
 import { 
   ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
@@ -397,14 +397,14 @@ const AdminDashboard = () => {
       </div>
 
       {error && (
-        <div style={styles.alertDanger} className="flex align-center gap-2">
+        <div className="alert-danger">
           <AlertCircle size={18} />
           <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div style={styles.alertSuccess} className="flex align-center gap-2">
+        <div className="alert-success">
           <Check size={18} />
           <span>{success}</span>
           <button onClick={() => setSuccess('')} className="btn btn-secondary btn-sm" style={{ marginLeft: 'auto', padding: '0.2rem 0.5rem' }}>Dismiss</button>
@@ -830,42 +830,46 @@ const AdminDashboard = () => {
                               </span>
                             </td>
                             <td style={styles.td}>
-                              <button 
+                              <button
                                 className="btn btn-secondary btn-sm flex align-center gap-1"
                                 onClick={() => setExpandedOrderId(isExpanded ? null : order.id)}
                                 style={{ padding: '0.3rem 0.6rem' }}
                               >
-                                {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />} Details
+                                <ChevronDown size={14} className={`chevron-icon ${isExpanded ? 'is-open' : ''}`} /> Details
                               </button>
                             </td>
                           </tr>
-                          {isExpanded && (
-                            <tr>
-                              <td colSpan={7} style={{ backgroundColor: 'hsl(var(--bg-tertiary) / 0.4)', padding: '1rem 1.5rem', borderBottom: '1px solid hsl(var(--border-color))' }}>
-                                <div style={{ textAlign: 'left' }}>
-                                  <h4 style={{ fontSize: '0.85rem', color: 'white', marginBottom: '0.5rem' }}>Snapshot Order Invoice Details:</h4>
-                                  {order.orderItems && order.orderItems.length > 0 ? (
-                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                                      {order.orderItems.map(item => (
-                                        <div key={item.id} className="flex justify-between" style={{ fontSize: '0.8rem', borderBottom: '1px solid hsl(var(--border-color) / 0.4)', paddingBottom: '0.25rem', maxWidth: '400px' }}>
-                                          <span>{item.quantity}x {item.itemNameSnapshot}</span>
-                                          <span style={{ color: 'hsl(var(--text-muted))' }}>GH₵{item.subtotal.toFixed(2)}</span>
+                          <tr>
+                            <td colSpan={7} style={{ padding: 0, border: isExpanded ? undefined : 'none' }}>
+                              <div className={`accordion-body ${isExpanded ? 'is-open' : ''}`}>
+                                <div className="accordion-body-inner">
+                                  <div style={{ backgroundColor: 'hsl(var(--bg-tertiary) / 0.4)', padding: '1rem 1.5rem', borderBottom: '1px solid hsl(var(--border-color))' }}>
+                                    <div style={{ textAlign: 'left' }}>
+                                      <h4 style={{ fontSize: '0.85rem', color: 'white', marginBottom: '0.5rem' }}>Snapshot Order Invoice Details:</h4>
+                                      {order.orderItems && order.orderItems.length > 0 ? (
+                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                                          {order.orderItems.map(item => (
+                                            <div key={item.id} className="flex justify-between" style={{ fontSize: '0.8rem', borderBottom: '1px solid hsl(var(--border-color) / 0.4)', paddingBottom: '0.25rem', maxWidth: '400px' }}>
+                                              <span>{item.quantity}x {item.itemNameSnapshot}</span>
+                                              <span style={{ color: 'hsl(var(--text-muted))' }}>GH₵{item.subtotal.toFixed(2)}</span>
+                                            </div>
+                                          ))}
+                                          <div className="flex justify-between" style={{ fontSize: '0.85rem', fontWeight: 800, marginTop: '0.5rem', maxWidth: '400px', color: 'white' }}>
+                                            <span>Total:</span>
+                                            <span style={{ color: 'hsl(var(--accent-gold))' }}>GH₵{order.totalPrice.toFixed(2)}</span>
+                                          </div>
                                         </div>
-                                      ))}
-                                      <div className="flex justify-between" style={{ fontSize: '0.85rem', fontWeight: 800, marginTop: '0.5rem', maxWidth: '400px', color: 'white' }}>
-                                        <span>Total:</span>
-                                        <span style={{ color: 'hsl(var(--accent-gold))' }}>GH₵{order.totalPrice.toFixed(2)}</span>
-                                      </div>
+                                      ) : (
+                                        <p style={{ fontSize: '0.8rem', color: 'hsl(var(--color-danger))', fontStyle: 'italic' }}>
+                                          {order.status === 'PLACED' ? '🔒 Placed orders withhold snapshot item details server-side.' : 'No item logs found.'}
+                                        </p>
+                                      )}
                                     </div>
-                                  ) : (
-                                    <p style={{ fontSize: '0.8rem', color: 'hsl(var(--color-danger))', fontStyle: 'italic' }}>
-                                      {order.status === 'PLACED' ? '🔒 Placed orders withhold snapshot item details server-side.' : 'No item logs found.'}
-                                    </p>
-                                  )}
+                                  </div>
                                 </div>
-                              </td>
-                            </tr>
-                          )}
+                              </div>
+                            </td>
+                          </tr>
                         </React.Fragment>
                       );
                     })
@@ -940,11 +944,11 @@ const AdminDashboard = () => {
 
           {/* Categories CRUD Form Modal */}
           {isCatModalOpen && (
-            <div style={styles.modalOverlay} onClick={() => setIsCatModalOpen(false)}>
-              <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
+            <div className="modal-overlay" onClick={() => setIsCatModalOpen(false)}>
+              <div className="modal-panel" style={{ maxWidth: '500px' }} onClick={(e) => e.stopPropagation()}>
                 <div style={styles.modalHeader} className="flex justify-between align-center">
                   <h3>{editingCat ? 'Edit Menu Category' : 'Create Menu Category'}</h3>
-                  <button onClick={() => setIsCatModalOpen(false)} style={styles.closeBtn}>
+                  <button onClick={() => setIsCatModalOpen(false)} className="icon-btn" style={{ ...styles.closeBtn, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
                     <X size={20} />
                   </button>
                 </div>
@@ -1311,28 +1315,6 @@ const styles = {
     fontSize: '0.85rem',
     outline: 'none',
   },
-  modalOverlay: {
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    width: '100vw',
-    height: '100vh',
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    zIndex: 200,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '1.5rem',
-  },
-  modal: {
-    width: '100%',
-    maxWidth: '500px',
-    backgroundColor: 'hsl(var(--bg-secondary))',
-    borderRadius: 'var(--radius-lg)',
-    border: '1px solid hsl(var(--border-color))',
-    overflow: 'hidden',
-    boxShadow: 'var(--shadow-lg)',
-  },
   modalHeader: {
     padding: '1.25rem 1.5rem',
     borderBottom: '1px solid hsl(var(--border-color))',
@@ -1349,26 +1331,6 @@ const styles = {
     padding: '1.5rem',
     maxHeight: '80vh',
     overflowY: 'auto',
-  },
-  alertDanger: {
-    backgroundColor: 'hsl(var(--color-danger) / 0.1)',
-    border: '1px solid hsl(var(--color-danger) / 0.2)',
-    color: 'hsl(var(--color-danger))',
-    padding: '0.75rem 1rem',
-    borderRadius: 'var(--radius-md)',
-    fontSize: '0.85rem',
-    fontWeight: 500,
-    marginBottom: '1.5rem',
-  },
-  alertSuccess: {
-    backgroundColor: 'hsl(var(--color-success) / 0.1)',
-    border: '1px solid hsl(var(--color-success) / 0.2)',
-    color: 'hsl(var(--color-success))',
-    padding: '0.75rem 1rem',
-    borderRadius: 'var(--radius-md)',
-    fontSize: '0.85rem',
-    fontWeight: 500,
-    marginBottom: '1.5rem',
   },
 };
 

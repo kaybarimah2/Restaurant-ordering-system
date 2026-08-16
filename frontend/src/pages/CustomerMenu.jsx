@@ -124,10 +124,10 @@ const CustomerMenu = () => {
 
         {/* Action Bottom Section */}
         <div style={styles.bottomActionArea}>
-          <p style={{ color: '#555555', marginBottom: '1.5rem', fontSize: '0.95rem' }}>
+          <p style={{ color: 'hsl(var(--text-secondary))', marginBottom: '1.5rem', fontSize: '0.95rem' }}>
             Ready to enjoy these signature flavors fresh at your location?
           </p>
-          <Link to="/order-online" style={styles.orderCtaButton}>
+          <Link to="/order-online" style={styles.orderCtaButton} className="order-cta-btn">
             Go to Order Online Page
           </Link>
         </div>
@@ -139,11 +139,10 @@ const CustomerMenu = () => {
 
 const styles = {
   pageBackground: {
-    backgroundColor: '#F7F7F5', // Off-White / Warm light gray
+    backgroundColor: 'hsl(var(--bg-primary))',
     minHeight: '100vh',
     width: '100%',
     paddingBottom: '80px',
-    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
   },
   bannerSection: {
     width: '100%',
@@ -152,7 +151,7 @@ const styles = {
     backgroundSize: 'cover',
     backgroundPosition: 'center 45%',
     position: 'relative',
-    borderBottom: '1px solid #ECECEC',
+    borderBottom: '1px solid hsl(var(--border-color))',
   },
   bannerOverlay: {
     position: 'absolute',
@@ -160,7 +159,7 @@ const styles = {
     left: 0,
     width: '100%',
     height: '100%',
-    backgroundColor: 'rgba(0, 0, 0, 0.1)',
+    backgroundColor: 'rgba(5, 8, 17, 0.45)',
   },
   menuContainer: {
     maxWidth: '1200px', // Centered container
@@ -175,12 +174,12 @@ const styles = {
   menuTitle: {
     fontSize: '34px', // 30-38px desktop
     fontWeight: 800,
-    color: '#111111', // Near-black
+    color: 'hsl(var(--text-primary))',
     margin: '0 0 8px', // Title to subtitle gap
   },
   menuSubtitle: {
     fontSize: '15px',
-    color: '#666666',
+    color: 'hsl(var(--text-secondary))',
     fontWeight: 400,
     margin: 0,
   },
@@ -196,9 +195,9 @@ const styles = {
   categoryHeading: {
     fontSize: '26px', // 24-30px
     fontWeight: 700,
-    color: '#1A1A1A',
+    color: 'hsl(var(--text-primary))',
     marginBottom: '14px', // Category heading to first item gap
-    borderBottom: '2px solid #E53238', // Brand red accent divider
+    borderBottom: '2px solid hsl(var(--accent-gold))', // Brand red accent divider
     display: 'inline-block',
     paddingBottom: '4px',
   },
@@ -211,13 +210,12 @@ const styles = {
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: '15px 8px', // Vertical padding 12-18px
-    borderBottom: '1px solid #E7E7E7', // Divider line
-    transition: 'background-color 180ms ease, color 180ms ease',
+    borderBottom: '1px solid hsl(var(--border-color))', // Divider line
   },
   itemName: {
     fontSize: '16px', // 15-18px
     fontWeight: 500,
-    color: '#1C1C1C',
+    color: 'hsl(var(--text-primary))',
     lineHeight: 1.4,
     flex: 1,
     marginRight: '20px',
@@ -225,25 +223,24 @@ const styles = {
   itemPrice: {
     fontSize: '16px', // 15-17px
     fontWeight: 700,
-    color: '#111111',
+    color: 'hsl(var(--text-primary))',
     textAlign: 'right',
   },
   birthdayBlock: {
     display: 'flex',
     flexDirection: 'column',
     padding: '20px 8px',
-    borderBottom: '1px solid #E7E7E7',
-    transition: 'background-color 180ms ease',
+    borderBottom: '1px solid hsl(var(--border-color))',
   },
   birthdayTitle: {
     fontSize: '17px',
     fontWeight: 600,
-    color: '#1C1C1C',
+    color: 'hsl(var(--text-primary))',
     margin: '0 0 6px',
   },
   birthdayDesc: {
     fontSize: '14px', // 13-15px
-    color: '#555555',
+    color: 'hsl(var(--text-secondary))',
     lineHeight: 1.5,
     margin: '0 0 10px',
     maxWidth: '850px',
@@ -251,13 +248,13 @@ const styles = {
   bottomActionArea: {
     marginTop: '60px',
     padding: '40px 20px',
-    borderTop: '1px solid #E7E7E7',
+    borderTop: '1px solid hsl(var(--border-color))',
     textAlign: 'center',
   },
   orderCtaButton: {
     display: 'inline-block',
     height: '48px',
-    backgroundColor: '#E53238', // Main red accent
+    backgroundColor: 'hsl(var(--accent-gold))',
     color: '#FFFFFF',
     textDecoration: 'none',
     fontSize: '15px',
@@ -265,8 +262,7 @@ const styles = {
     borderRadius: '10px',
     padding: '0 30px',
     lineHeight: '48px',
-    boxShadow: '0 4px 12px rgba(229, 50, 56, 0.2)',
-    transition: 'background-color 200ms ease, transform 200ms ease',
+    boxShadow: 'var(--shadow-gold)',
   },
 };
 

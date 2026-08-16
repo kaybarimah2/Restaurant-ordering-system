@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useLocation } from 'react-router-dom';
 import { API_BASE_URL } from '../config';
-import { ClipboardList, Clock, CheckCircle2, ChevronDown, ChevronUp, MapPin, Coffee } from 'lucide-react';
+import { ClipboardList, Clock, CheckCircle2, ChevronDown, MapPin, Coffee, Loader2 } from 'lucide-react';
 
 const CustomerDashboard = () => {
   const { authenticatedFetch } = useAuth();
@@ -69,6 +69,34 @@ const CustomerDashboard = () => {
     setExpandedOrderId(expandedOrderId === id ? null : id);
   };
 
+  const renderTimeline = (currentStep) => (
+    <div style={styles.progressTimeline}>
+      <div style={styles.timelineConnector} />
+      {['Placed', 'Confirmed', 'Preparing', 'Ready', 'Done'].map((step, idx) => {
+        const isCompleted = idx <= currentStep;
+        const isActive = idx === currentStep;
+        return (
+          <div key={step} style={styles.timelineStep}>
+            <div style={{
+              ...styles.timelineDot,
+              backgroundColor: isCompleted ? 'hsl(var(--accent-gold))' : 'hsl(var(--bg-tertiary))',
+              boxShadow: isActive ? '0 0 0 4px hsl(var(--accent-gold) / 0.2)' : 'none',
+            }}>
+              {isCompleted && <CheckCircle2 size={12} style={{ color: 'hsl(var(--bg-primary))' }} />}
+            </div>
+            <span style={{
+              ...styles.timelineLabel,
+              color: isCompleted ? 'hsl(var(--text-primary))' : 'hsl(var(--text-muted))',
+              fontWeight: isActive ? 700 : 500,
+            }}>
+              {step}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+
   useEffect(() => {
     if (location.state?.autoOpenOrderId) {
       setExpandedOrderId(location.state.autoOpenOrderId);
@@ -91,31 +119,7 @@ const CustomerDashboard = () => {
             </p>
           </div>
         ) : (
-          <div style={styles.progressTimeline}>
-            {['Placed', 'Confirmed', 'Preparing', 'Ready', 'Done'].map((step, idx) => {
-              const isCompleted = idx <= currentStep;
-              const isActive = idx === currentStep;
-              return (
-                <div key={step} style={styles.timelineStep}>
-                  <div style={{
-                    ...styles.timelineDot,
-                    backgroundColor: isCompleted ? 'hsl(var(--accent-gold))' : 'hsl(var(--bg-tertiary))',
-                    boxShadow: isActive ? '0 0 0 4px hsl(var(--accent-gold) / 0.2)' : 'none',
-                  }}>
-                    {isCompleted && <CheckCircle2 size={12} style={{ color: 'hsl(var(--bg-primary))' }} />}
-                  </div>
-                  <span style={{
-                    ...styles.timelineLabel,
-                    color: isCompleted ? 'hsl(var(--text-primary))' : 'hsl(var(--text-muted))',
-                    fontWeight: isActive ? 700 : 500,
-                    fontSize: '0.65rem'
-                  }}>
-                    {step}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
+          renderTimeline(currentStep)
         )}
 
         {/* Fulfillment details */}
@@ -235,6 +239,7 @@ const CustomerDashboard = () => {
   if (loading) {
     return (
       <div className="container" style={{ padding: '4rem 1.5rem', textAlign: 'center' }}>
+        <Loader2 className="spin-anim" size={28} style={{ color: 'hsl(var(--accent-gold))', marginBottom: '0.75rem' }} />
         <p>Loading your orders...</p>
       </div>
     );
@@ -281,47 +286,28 @@ const CustomerDashboard = () => {
                   </div>
 
                   {/* Progress Line */}
-                  <div style={styles.progressTimeline}>
-                    {['Placed', 'Confirmed', 'Preparing', 'Ready', 'Done'].map((step, idx) => {
-                      const isCompleted = idx <= currentStep;
-                      const isActive = idx === currentStep;
-                      return (
-                        <div key={step} style={styles.timelineStep}>
-                          <div style={{
-                            ...styles.timelineDot,
-                            backgroundColor: isCompleted ? 'hsl(var(--accent-gold))' : 'hsl(var(--bg-tertiary))',
-                            boxShadow: isActive ? '0 0 0 4px var(--border-color-focus)' : 'none',
-                          }}>
-                            {isCompleted && <CheckCircle2 size={12} style={{ color: 'hsl(var(--bg-primary))' }} />}
-                          </div>
-                          <span style={{
-                            ...styles.timelineLabel,
-                            color: isCompleted ? 'hsl(var(--text-primary))' : 'hsl(var(--text-muted))',
-                            fontWeight: isActive ? 700 : 500
-                          }}>
-                            {step}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
+                  {renderTimeline(currentStep)}
 
                   {/* Expanded receipt & timeline */}
                   <div className="flex justify-between align-center" style={{ marginTop: '1.5rem' }}>
                     <span style={{ fontSize: '0.9rem', fontWeight: 700 }}>
                       {order.orderItems?.length} items • Total: <strong style={{ color: 'hsl(var(--accent-gold))' }}>GH₵{order.totalPrice.toFixed(2)}</strong>
                     </span>
-                    <button 
-                      onClick={() => toggleExpandOrder(order.id)} 
+                    <button
+                      onClick={() => toggleExpandOrder(order.id)}
                       className="btn btn-secondary btn-sm"
                       style={{ padding: '0.35rem 0.75rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }}
                     >
                       {expandedOrderId === order.id ? 'Hide Details' : 'Track & Receipt'}
-                      {expandedOrderId === order.id ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                      <ChevronDown size={14} className={`chevron-icon ${expandedOrderId === order.id ? 'is-open' : ''}`} />
                     </button>
                   </div>
 
-                  {expandedOrderId === order.id && renderOrderDetails(order)}
+                  <div className={`accordion-body ${expandedOrderId === order.id ? 'is-open' : ''}`}>
+                    <div className="accordion-body-inner">
+                      {renderOrderDetails(order)}
+                    </div>
+                  </div>
                 </div>
               );
             })}
@@ -370,23 +356,28 @@ const CustomerDashboard = () => {
                     <span className={`badge badge-${order.status.toLowerCase()}`}>
                       {order.status}
                     </span>
-                    <button 
-                      onClick={() => toggleExpandOrder(order.id)} 
+                    <button
+                      onClick={() => toggleExpandOrder(order.id)}
                       className="btn btn-secondary btn-sm"
                       style={{ padding: '0.35rem 0.75rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }}
                     >
                       {expandedOrderId === order.id ? 'Close' : 'View Summary'}
-                      {expandedOrderId === order.id ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                      <ChevronDown size={14} className={`chevron-icon ${expandedOrderId === order.id ? 'is-open' : ''}`} />
                     </button>
                   </div>
                 </div>
 
-                {expandedOrderId === order.id && renderOrderDetails(order)}
+                <div className={`accordion-body ${expandedOrderId === order.id ? 'is-open' : ''}`}>
+                  <div className="accordion-body-inner">
+                    {renderOrderDetails(order)}
+                  </div>
+                </div>
               </div>
             ))}
           </div>
         ) : (
           <div style={styles.emptyCard} className="card">
+            <Coffee size={36} style={{ color: 'hsl(var(--text-muted))', marginBottom: '0.5rem' }} />
             <p>You have not placed any orders yet.</p>
           </div>
         )}
@@ -421,16 +412,15 @@ const styles = {
     position: 'relative',
     marginBottom: '2rem',
     padding: '0 0.5rem',
-    '&::before': {
-      content: '""',
-      position: 'absolute',
-      top: '10px',
-      left: '0',
-      right: '0',
-      height: '2px',
-      backgroundColor: 'hsl(var(--border-color))',
-      zIndex: 1,
-    }
+  },
+  timelineConnector: {
+    position: 'absolute',
+    top: '10px',
+    left: '0.5rem',
+    right: '0.5rem',
+    height: '2px',
+    backgroundColor: 'hsl(var(--border-color))',
+    zIndex: 1,
   },
   timelineStep: {
     display: 'flex',
@@ -460,15 +450,6 @@ const styles = {
     padding: '1rem',
     border: '1px solid hsl(var(--border-color))',
   },
-  toggleBtn: {
-    background: 'none',
-    border: 'none',
-    color: 'hsl(var(--text-secondary))',
-    cursor: 'pointer',
-    display: 'flex',
-    alignItems: 'center',
-    padding: '0.25rem',
-  },
   expandedItems: {
     display: 'flex',
     flexDirection: 'column',
@@ -483,20 +464,6 @@ const styles = {
   historyCard: {
     padding: '1.25rem 1.5rem',
     transition: 'var(--transition-smooth)',
-  },
-  iconBtn: {
-    background: 'none',
-    border: 'none',
-    color: 'hsl(var(--text-secondary))',
-    cursor: 'pointer',
-    display: 'flex',
-    alignItems: 'center',
-    padding: '0.25rem',
-    borderRadius: 'var(--radius-sm)',
-    border: '1px solid hsl(var(--border-color))',
-    '&:hover': {
-      backgroundColor: 'hsl(var(--bg-tertiary))',
-    }
   },
   orderDetailCard: {
     backgroundColor: 'hsl(var(--bg-tertiary))',

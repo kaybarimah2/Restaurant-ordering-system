@@ -1,10 +1,14 @@
 import React, { useEffect } from 'react';
 import { Phone, Mail, MapPin, MessageSquare, Compass, Send } from 'lucide-react';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 const About = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const storyReveal = useScrollReveal();
+  const contactReveal = useScrollReveal();
 
   return (
     <div style={styles.pageBackground} className="page-fade-in">
@@ -34,7 +38,11 @@ const About = () => {
         </div>
 
         {/* 6. Main About Story Section */}
-        <div style={styles.storySection}>
+        <div
+          ref={storyReveal.ref}
+          style={styles.storySection}
+          className={`reveal-on-scroll ${storyReveal.isVisible ? 'is-visible' : ''}`}
+        >
           <h2 style={styles.storyHeading}>About Us</h2>
           
           {/* 7. About Text Paragraphs with inline Mission / Vision */}
@@ -68,7 +76,11 @@ const About = () => {
         </div>
 
         {/* 9. Contact + Map Block (Two-Column Feature Block) */}
-        <div style={styles.contactMapBlock} className="about-contact-map-block">
+        <div
+          ref={contactReveal.ref}
+          style={styles.contactMapBlock}
+          className={`about-contact-map-block reveal-on-scroll ${contactReveal.isVisible ? 'is-visible' : ''}`}
+        >
           
           {/* Left Column: Contact details */}
           <div style={styles.contactColumn}>

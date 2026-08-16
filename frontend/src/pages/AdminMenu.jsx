@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { API_BASE_URL } from '../config';
-import { Plus, Edit2, Trash2, X, AlertCircle, ToggleLeft, ToggleRight, Check } from 'lucide-react';
+import { Plus, Edit2, Trash2, X, AlertCircle, ToggleLeft, ToggleRight, Check, Loader2 } from 'lucide-react';
 
 const AdminMenu = () => {
   const { authenticatedFetch } = useAuth();
@@ -25,6 +25,7 @@ const AdminMenu = () => {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
+  const [dataLoading, setDataLoading] = useState(true);
 
   useEffect(() => {
     fetchMenuData();
@@ -39,10 +40,12 @@ const AdminMenu = () => {
       const catRes = await fetch(`${API_BASE_URL}/api/menu/categories`);
       const catData = await catRes.json();
       setCategories(catData);
-      
+
       if (catData.length > 0) setCategoryId(catData[0].id.toString());
     } catch (err) {
       setError('Could not retrieve menu categories and items.');
+    } finally {
+      setDataLoading(false);
     }
   };
 
@@ -160,7 +163,7 @@ const AdminMenu = () => {
   };
 
   return (
-    <div className="container" style={{ padding: '2rem 1.5rem' }}>
+    <div className="container page-fade-in" style={{ padding: '2rem 1.5rem' }}>
       <div className="flex justify-between align-center" style={{ marginBottom: '2.5rem' }}>
         <div>
           <h2>Menu Editor</h2>
@@ -172,14 +175,14 @@ const AdminMenu = () => {
       </div>
 
       {error && (
-        <div style={styles.alertDanger} className="flex align-center gap-2">
+        <div className="alert-danger">
           <AlertCircle size={18} />
           <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div style={styles.alertSuccess} className="flex align-center gap-2">
+        <div className="alert-success">
           <Check size={18} />
           <span>{success}</span>
           <button onClick={() => setSuccess('')} className="btn btn-secondary btn-sm" style={{ marginLeft: 'auto' }}>Dismiss</button>
@@ -187,6 +190,12 @@ const AdminMenu = () => {
       )}
 
       {/* Menu Table */}
+      {dataLoading ? (
+        <div style={{ textAlign: 'center', padding: '4rem 1rem' }}>
+          <Loader2 className="spin-anim" size={28} style={{ color: 'hsl(var(--accent-gold))', marginBottom: '0.75rem' }} />
+          <p>Loading menu items...</p>
+        </div>
+      ) : (
       <div className="card" style={{ padding: 0, overflowX: 'auto', border: '1px solid hsl(var(--border-color))' }}>
         <table style={styles.table}>
           <thead>
@@ -201,7 +210,7 @@ const AdminMenu = () => {
           <tbody>
             {menuItems.length > 0 ? (
               menuItems.map(item => (
-                <tr key={item.id} style={styles.tr}>
+                <tr key={item.id} style={styles.tr} className="menu-row-hover">
                   <td style={styles.td}>
                     <div className="flex align-center gap-2">
                       <div style={{ ...styles.thumb, backgroundImage: `url(${item.imageUrl || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=100&auto=format&fit=crop&q=60'})` }} />
@@ -221,6 +230,7 @@ const AdminMenu = () => {
                     <button
                       onClick={() => handleToggleAvailability(item)}
                       style={styles.toggleBtn}
+                      className="icon-btn"
                       title={item.isAvailable ? 'Mark Unavailable' : 'Mark Available'}
                     >
                       {item.isAvailable ? (
@@ -256,14 +266,15 @@ const AdminMenu = () => {
           </tbody>
         </table>
       </div>
+      )}
 
       {/* Editor Modal */}
       {isModalOpen && (
-        <div style={styles.modalOverlay} onClick={() => setIsModalOpen(false)}>
-          <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <div className="modal-overlay" onClick={() => setIsModalOpen(false)}>
+          <div className="modal-panel" style={{ maxWidth: '500px' }} onClick={(e) => e.stopPropagation()}>
             <div style={styles.modalHeader} className="flex justify-between align-center">
               <h3>{editingItem ? 'Edit Dish Details' : 'Add New Dish'}</h3>
-              <button onClick={() => setIsModalOpen(false)} style={styles.closeBtn}>
+              <button onClick={() => setIsModalOpen(false)} className="icon-btn" style={{ ...styles.closeBtn, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
                 <X size={20} />
               </button>
             </div>
@@ -386,10 +397,6 @@ const styles = {
   },
   tr: {
     borderBottom: '1px solid hsl(var(--border-color))',
-    transition: 'var(--transition-smooth)',
-    '&:hover': {
-      backgroundColor: 'hsl(var(--bg-secondary) / 0.3)',
-    }
   },
   td: {
     padding: '1rem 1.5rem',
@@ -428,28 +435,6 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
   },
-  modalOverlay: {
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    width: '100vw',
-    height: '100vh',
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    zIndex: 200,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '1.5rem',
-  },
-  modal: {
-    width: '100%',
-    maxWidth: '500px',
-    backgroundColor: 'hsl(var(--bg-secondary))',
-    borderRadius: 'var(--radius-lg)',
-    border: '1px solid hsl(var(--border-color))',
-    overflow: 'hidden',
-    boxShadow: 'var(--shadow-lg)',
-  },
   modalHeader: {
     padding: '1.25rem 1.5rem',
     borderBottom: '1px solid hsl(var(--border-color))',
@@ -479,26 +464,6 @@ const styles = {
     cursor: 'pointer',
     fontSize: '0.85rem',
     fontWeight: 600,
-  },
-  alertDanger: {
-    backgroundColor: 'hsl(var(--color-danger) / 0.1)',
-    border: '1px solid hsl(var(--color-danger) / 0.2)',
-    color: 'hsl(var(--color-danger))',
-    padding: '0.75rem 1rem',
-    borderRadius: 'var(--radius-md)',
-    fontSize: '0.85rem',
-    fontWeight: 500,
-    marginBottom: '1.5rem',
-  },
-  alertSuccess: {
-    backgroundColor: 'hsl(var(--color-success) / 0.1)',
-    border: '1px solid hsl(var(--color-success) / 0.2)',
-    color: 'hsl(var(--color-success))',
-    padding: '0.75rem 1rem',
-    borderRadius: 'var(--radius-md)',
-    fontSize: '0.85rem',
-    fontWeight: 500,
-    marginBottom: '1.5rem',
   },
 };
 

@@ -1,9 +1,16 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Coffee, MapPin, Phone, Mail, Calendar, Users, Clock, CheckCircle } from 'lucide-react';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 const LandingPage = () => {
   const navigate = useNavigate();
+
+  const teasersReveal = useScrollReveal();
+  const galleryReveal = useScrollReveal();
+  const aboutReveal = useScrollReveal();
+  const promoReveal = useScrollReveal();
+  const footerReveal = useScrollReveal();
 
   const handleTeaserClick = () => {
     navigate('/menu');
@@ -40,7 +47,11 @@ const LandingPage = () => {
       </section>
 
       {/* Category Teaser Cards Section (Separate section below Hero, padding 70px 50px) */}
-      <section id="category-teasers" className="category-teaser-section">
+      <section
+        id="category-teasers"
+        ref={teasersReveal.ref}
+        className={`category-teaser-section reveal-on-scroll ${teasersReveal.isVisible ? 'is-visible' : ''}`}
+      >
         <div className="container">
           <div className="category-teaser-grid">
             <div className="teaser-card" onClick={handleTeaserClick}>
@@ -60,7 +71,11 @@ const LandingPage = () => {
       </section>
 
       {/* Gallery Section */}
-      <section className="container" style={{ padding: '5rem 1.5rem 2.5rem' }}>
+      <section
+        ref={galleryReveal.ref}
+        className={`container reveal-on-scroll ${galleryReveal.isVisible ? 'is-visible' : ''}`}
+        style={{ padding: '5rem 1.5rem 2.5rem' }}
+      >
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
           <h2>From Our Kitchen</h2>
           <p>A visual journey through the signature flavors of RoyalSuite.</p>
@@ -94,7 +109,10 @@ const LandingPage = () => {
       </section>
 
       {/* About Section (Wix replica layout, height 500-650px) */}
-      <section className="about-outer-container">
+      <section
+        ref={aboutReveal.ref}
+        className={`about-outer-container reveal-on-scroll ${aboutReveal.isVisible ? 'is-visible' : ''}`}
+      >
         <div className="about-section">
           <div className="about-image"></div>
           <div className="about-content">
@@ -109,7 +127,11 @@ const LandingPage = () => {
       </section>
 
       {/* Delivery & Order Promo Section (Clean Centered Promo Block) */}
-      <section style={{ padding: '6rem 1.5rem', backgroundColor: 'hsl(var(--bg-secondary))' }}>
+      <section
+        ref={promoReveal.ref}
+        className={`reveal-on-scroll ${promoReveal.isVisible ? 'is-visible' : ''}`}
+        style={{ padding: '6rem 1.5rem', backgroundColor: 'hsl(var(--bg-secondary))' }}
+      >
         <div className="container" style={{ maxWidth: '800px', textAlign: 'center', padding: '3rem 2rem', backgroundColor: 'white', borderRadius: '16px', border: '1px solid hsl(var(--border-color))', color: 'black' }}>
           <h2 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: '1.5rem', color: 'black' }}>Experience Gastronomy At Your Doorstep</h2>
           <p style={{ color: '#555555', fontSize: '1.05rem', lineHeight: '1.6', marginBottom: '2rem', maxWidth: '600px', marginLeft: 'auto', marginRight: 'auto' }}>
@@ -123,7 +145,10 @@ const LandingPage = () => {
       </section>
 
       {/* Footer */}
-      <footer className="footer">
+      <footer
+        ref={footerReveal.ref}
+        className={`footer reveal-on-scroll ${footerReveal.isVisible ? 'is-visible' : ''}`}
+      >
         <div className="container footer-grid">
           <div>
             <h3 style={{ color: 'white', marginBottom: '1rem' }}>RoyalSuite Madina</h3>

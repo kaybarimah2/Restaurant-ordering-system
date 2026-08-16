@@ -293,7 +293,7 @@ a:hover {
 /* --- Wix-inspired Landing Page specific styles --- */
 .hero-section {
   height: 600px;
-  background-image: linear-gradient(rgba(5, 8, 17, 0.8), rgba(5, 8, 17, 0.9)),
+  background-image: linear-gradient(rgba(5, 8, 17, 0.35), rgba(5, 8, 17, 0.55)),
                     url("https://static.wixstatic.com/media/225519_aeb61d28919b497caa18639acd4056c5~mv2.png/v1/fill/w_1901,h_940,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/225519_aeb61d28919b497caa18639acd4056c5~mv2.png");
   background-size: cover;
   background-position: center;
@@ -316,6 +316,7 @@ a:hover {
   background: linear-gradient(180deg, #fff 0%, hsl(var(--text-secondary)) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
 }
 
 .hero-subtitle {
@@ -324,7 +325,7 @@ a:hover {
   margin: 0 auto 1.85rem; /* ~30px spacing */
   line-height: 1.5;
   color: #FFFFFF;
-  text-shadow: 0px 1px 4px rgba(0,0,0,0.3);
+  text-shadow: 0px 1px 6px rgba(0,0,0,0.6);
 }
 
 .hero-btn {
@@ -470,6 +471,27 @@ a:hover {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
+}
+
+/* --- Navbar hover states (real CSS, replacing dead inline '&:hover' keys) --- */
+.navbar-top-link:hover {
+  color: #E53238 !important;
+}
+
+.navbar-logout-btn:hover {
+  color: #E53238 !important;
+}
+
+.navbar-nav-link:hover {
+  color: #E53238 !important;
+}
+
+.navbar-cta-btn:hover {
+  background-color: #c1272c !important;
+}
+
+.navbar-cart-btn:hover {
+  color: #E53238 !important;
 }
 
 /* --- Navbar Responsive (Mobile Hamburger Menu) --- */
@@ -628,7 +650,7 @@ a:hover {
   justify-content: space-between;
   width: 90%;
   max-width: 500px;
-  box-shadow: 0 10px 30px rgba(234, 179, 8, 0.3);
+  box-shadow: 0 10px 30px rgba(229, 50, 56, 0.3);
   cursor: pointer;
   z-index: 150;
   transition: var(--transition-smooth);
@@ -640,7 +662,7 @@ a:hover {
 
 .floating-cart-bar:hover {
   transform: translateX(-50%) translateY(-2px);
-  box-shadow: 0 15px 35px rgba(234, 179, 8, 0.4);
+  box-shadow: 0 15px 35px rgba(229, 50, 56, 0.4);
 }
 
 .floating-cart-bar:active {
@@ -661,6 +683,22 @@ a:hover {
 }
 
 /* --- Modal Overlay & Auth Modal --- */
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes panelPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -674,6 +712,18 @@ a:hover {
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
+  animation: overlayFadeIn 200ms ease forwards;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 440px;
+  background-color: hsl(var(--bg-secondary));
+  border: 1px solid hsl(var(--border-color));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: panelPopIn 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .auth-modal-card {
@@ -684,6 +734,7 @@ a:hover {
   border-radius: var(--radius-lg);
   padding: 2rem;
   box-shadow: var(--shadow-lg);
+  animation: panelPopIn 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* spin animation for refresh buttons */
@@ -919,7 +970,8 @@ html {
 }
 
 /* --- Premium Hover Transitions --- */
-.card, .teaser-card, .menu-row-hover, .gallery-img, .btn, .reservation-btn, .form-input, .reservation-field {
+.card, .teaser-card, .menu-row-hover, .gallery-img, .btn, .reservation-btn, .form-input, .reservation-field,
+.icon-btn, .order-cta-btn, .product-card-hover, .category-tab, .stepper-btn, .plus-btn, .search-input {
   transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
@@ -949,4 +1001,136 @@ html {
   transform: scale(1.03);
   filter: brightness(1.05);
   box-shadow: var(--shadow-lg);
+}
+
+/* --- Interactivity & Transitions Polish Pass --- */
+
+/* Alert banners (shared across all pages) */
+@keyframes alertSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert-danger,
+.alert-success {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  animation: alertSlideIn 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.alert-danger {
+  background-color: hsl(var(--color-danger) / 0.1);
+  border: 1px solid hsl(var(--color-danger) / 0.2);
+  color: hsl(var(--color-danger));
+}
+
+.alert-success {
+  background-color: hsl(var(--color-success) / 0.1);
+  border: 1px solid hsl(var(--color-success) / 0.2);
+  color: hsl(var(--color-success));
+}
+
+/* Icon-only button hover treatment (close buttons, toggles, delete icons) */
+/* Note: intentionally does not set `display` — several elements that use this
+   class (e.g. the navbar hamburger toggle) already control their own display
+   via another class/media query, and this class must not fight that. */
+.icon-btn {
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background-color: hsl(var(--bg-tertiary));
+  color: hsl(var(--accent-gold));
+}
+
+.icon-btn-danger:hover {
+  background-color: hsl(var(--color-danger) / 0.1);
+  color: hsl(var(--color-danger));
+}
+
+/* Accordion expand/collapse (order details, admin rows) */
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-body.is-open {
+  grid-template-rows: 1fr;
+}
+
+.accordion-body > .accordion-body-inner {
+  overflow: hidden;
+}
+
+/* Chevron rotate (replaces icon-swap expand/collapse indicators) */
+.chevron-icon {
+  transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chevron-icon.is-open {
+  transform: rotate(180deg);
+}
+
+/* Scroll-triggered reveal (landing page / about page sections) */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* OrderOnline.jsx: category tabs, product cards, search input, stepper buttons */
+.category-tab:hover {
+  background-color: hsl(var(--accent-gold) / 0.08);
+  color: hsl(var(--text-primary));
+}
+
+.product-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: hsl(var(--text-muted) / 0.3) !important;
+  box-shadow: var(--shadow-lg);
+}
+
+.search-input:focus {
+  border-color: hsl(var(--accent-gold)) !important;
+  box-shadow: 0 0 0 3px var(--border-color-focus);
+}
+
+.stepper-btn:hover {
+  background-color: hsl(var(--accent-gold) / 0.15);
+  color: hsl(var(--accent-gold));
+}
+
+.plus-btn:hover {
+  transform: scale(1.08);
+  box-shadow: var(--shadow-gold);
+}
+
+.plus-btn:active {
+  transform: scale(0.95);
+}
+
+/* CustomerMenu.jsx CTA button */
+.order-cta-btn:hover {
+  background-color: hsl(var(--accent-gold-hover));
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-1px);
 }
